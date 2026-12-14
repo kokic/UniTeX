@@ -1,4 +1,5 @@
 ///|
+#export_name("renderTypstMarkdown")
 pub fn render_typst_markdown(source : String) -> String {
   let options = @cmark.enable_math()
   options.insert(@cmark.enable_tables())

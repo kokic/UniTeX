@@ -1,4 +1,5 @@
 ///|
+#export_name("renderUnicodeMarkdown")
 pub fn render_unicode_markdown(source : String) -> String {
   let options = @cmark.enable_math()
   options.insert(@cmark.enable_tables())

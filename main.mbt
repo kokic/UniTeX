@@ -1,4 +1,5 @@
 ///|
+#export_name("commandsJson")
 pub fn commands_json() -> String {
   @katex.builtin_commands_json().stringify()
 }
@@ -11,6 +12,7 @@ priv enum MathBackend {
 }
 
 ///|
+#export_name("renderMarkdown")
 pub fn render_markdown(source : String, math_backend : String) -> String {
   let backend = match math_backend {
     "mathml" => MathML
