@@ -1,11 +1,11 @@
 ///|
 #export_name("renderUnicodeMarkdown")
 pub fn render_unicode_markdown(source : String) -> String {
-  let options = @cmark.enable_math()
+  let options = @cmark.enable_math(Both)
   options.insert(@cmark.enable_tables())
   options.insert(@cmark.enable_strikethrough())
   options.insert(@cmark.enable_tasklists())
-  let events = @cmark.parse(source, options) catch { _ => return source }
+  let events = @cmark.parse(source, options)
   let renderer : UnicodeMarkdown = {
     events,
     cursor: 0,

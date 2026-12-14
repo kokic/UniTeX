@@ -19,17 +19,14 @@ pub fn render_markdown(source : String, math_backend : String) -> String {
     "html" => HTML
     _ => Unicode
   }
-  let options = @cmark.enable_math()
+  let options = @cmark.enable_math(Both)
   options.insert(@cmark.enable_tables())
-  let events = @cmark.parse(source, options) catch {
-    // An incomplete Markdown edit can fail to parse before any HTML is produced.
-    _ => return "<pre>\{escape_html_text(source)}</pre>"
-  }
+  let events = @cmark.parse(source, options)
   let macro_store = @katex.Macros::make()
-  @cmark_html.render(
+  @cmark.render(
     events,
-    hooks=@cmark_html.Hooks::new(math=(tex, kind) => {
-      Some(render_math(tex, kind is @cmark_html.Display, backend, macro_store))
+    hooks=@cmark.Hooks::new(math=(tex, kind) => {
+      Some(render_math(tex, kind is @cmark.Display, backend, macro_store))
     }),
   )
 }

@@ -1,14 +1,12 @@
 ///|
 #export_name("renderTypstMarkdown")
 pub fn render_typst_markdown(source : String) -> String {
-  let options = @cmark.enable_math()
+  let options = @cmark.enable_math(Both)
   options.insert(@cmark.enable_tables())
   options.insert(@cmark.enable_strikethrough())
   options.insert(@cmark.enable_tasklists())
   options.insert(@cmark.enable_footnotes())
-  let events = @cmark.parse(source, options) catch {
-    _ => return typst_raw(source, block=true)
-  }
+  let events = @cmark.parse(source, options)
   let footnotes : Map[String, ArrayView[@cmark.Event]] = Map([])
   for i, event in events {
     if event is Start(FootnoteDefinition(label)) && !footnotes.contains(label) {

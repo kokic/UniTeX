@@ -1,6 +1,5 @@
 import {
   "kokic/cmark",
-  "kokic/cmark/html" @cmark_html,
   "kokic/katex-parser" @katex,
   "kokic/katex-parser/html" @katex_html,
   "kokic/katex-parser/mathml",
